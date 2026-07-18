@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>150 keywords for Amazon Ads — from book to campaign</title>
+<style>
+  :root{
+    --ink:#12161a;
+    --ink-2:#1b2127;
+    --paper:#eee6d3;
+    --paper-dim:#c9bfa8;
+    --brass:#c39a4a;
+    --brass-dim:#8a6d33;
+    --verdigris:#4f7d74;
+    --verdigris-dim:#33544e;
+    --red-tab:#7a2e2e;
+    --font-display: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --font-body: Charter,"Georgia",serif;
+    --font-mono: "JetBrains Mono","Courier New",Courier,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font-body);
+    padding:48px 24px 96px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:44px;
+    line-height:1.12;
+    margin:0 0 16px;
+    color:var(--paper);
+    max-width:720px;
+  }
+  .lede{
+    font-size:16px;
+    line-height:1.6;
+    color:var(--paper-dim);
+    max-width:560px;
+    margin:0 0 44px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:36px;
+    align-items:start;
+  }
+  @media (max-width:840px){ .grid{grid-template-columns:1fr;} }
+
+  /* --- Scheda del libro: index card --- */
+  .card{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:2px;
+    padding:34px 26px 26px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    top:14px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--ink);
+    box-shadow:inset 0 0 0 2px var(--paper-dim);
+  }
+  .card::before{left:26px;}
+  .card::after{left:50px;}
+  .card-tab{
+    position:absolute;
+    top:0; right:22px;
+    width:16px; height:34px;
+    background:var(--red-tab);
+  }
+  .card-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass-dim);
+    margin:8px 0 22px;
+    border-bottom:1px solid var(--paper-dim);
+    padding-bottom:10px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--brass-dim);
+    margin-bottom:6px;
+  }
+  .field .hint{
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:#6b6250;
+    text-transform:none;
+    letter-spacing:0;
+    display:block;
+    margin-top:4px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:#fbf7ee;
+    border:1px solid var(--paper-dim);
+    border-radius:1px;
+    padding:9px 10px;
+    font-family:var(--font-body);
+    font-size:14px;
+    color:var(--ink);
+    resize:vertical;
+  }
+  .field textarea{min-height:130px;line-height:1.5;}
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--verdigris);
+    box-shadow:0 0 0 1px var(--verdigris);
+  }
+
+  .compose-btn{
+    width:100%;
+    background:var(--ink);
+    color:var(--paper);
+    border:1px solid var(--ink);
+    border-radius:1px;
+    padding:13px 16px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    margin-top:6px;
+    transition:background .15s;
+  }
+  .compose-btn:hover{background:var(--ink-2);}
+  .compose-btn:disabled{opacity:.5;cursor:default;}
+
+  .error-msg{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--red-tab);
+    margin-top:10px;
+    display:none;
+  }
+
+  /* --- Colonna risultati --- */
+  .results-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:12px;
+    border-bottom:1px solid var(--brass-dim);
+    padding-bottom:12px;
+    margin-bottom:6px;
+  }
+  .results-title{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  .toolbar{display:flex;gap:10px;}
+  .toolbar button{
+    background:transparent;
+    border:1px solid var(--brass-dim);
+    color:var(--paper);
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:7px 12px;
+    border-radius:1px;
+    cursor:pointer;
+  }
+  .toolbar button:hover{border-color:var(--brass);color:var(--brass);}
+  .toolbar button:disabled{opacity:.35;cursor:default;}
+
+  .empty-state{
+    padding:60px 10px;
+    color:var(--paper-dim);
+    font-style:italic;
+    font-size:15px;
+    border-bottom:1px dashed var(--verdigris-dim);
+  }
+
+  .chapter{
+    border-bottom:1px solid #2a3138;
+    padding:26px 0 22px;
+  }
+  .chapter-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .chapter-num{
+    font-family:var(--font-display);
+    font-size:22px;
+    color:var(--brass);
+    min-width:34px;
+  }
+  .chapter-name{
+    font-family:var(--font-display);
+    font-size:19px;
+    color:var(--paper);
+  }
+  .chapter-count{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--paper-dim);
+    margin-left:auto;
+  }
+  .chapter-loading{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--paper-dim);
+  }
+  .chapter-loading .dot{
+    display:inline-block;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--brass);
+    margin-right:3px;
+    animation:pulse 1s infinite ease-in-out;
+  }
+  .chapter-loading .dot:nth-child(2){animation-delay:.15s;}
+  .chapter-loading .dot:nth-child(3){animation-delay:.3s;}
+  @keyframes pulse{0%,80%,100%{opacity:.25;} 40%{opacity:1;}}
+
+  .chapter-error{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--red-tab);
+  }
+  .chapter-error button{
+    margin-left:10px;
+    background:none;
+    border:1px solid var(--red-tab);
+    color:var(--red-tab);
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    padding:4px 9px;
+    cursor:pointer;
+  }
+
+  .voci{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .voce{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--paper);
+    background:var(--ink-2);
+    border:1px solid #333c44;
+    border-radius:1px;
+    padding:6px 10px;
+    cursor:pointer;
+    letter-spacing:.01em;
+  }
+  .voce:hover{border-color:var(--brass);}
+  .voce.copied{
+    border-color:var(--verdigris);
+    color:var(--verdigris);
+    background:#1a2422;
+  }
+
+  .footnote{
+    margin-top:30px;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:#5c5546;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">KDP tool · Amazon Ads</p>
+  <h1>150 keywords for your Amazon Ads campaign</h1>
+  <p class="lede">Enter the title, subtitle, and description of the book: I'll generate 150 keywords, split into six groups of 25, ready to use in a sponsored Amazon campaign.</p>
+
+  <div class="grid">
+
+    <!-- Book card -->
+    <div class="card" id="book-form">
+      <div class="card-tab"></div>
+      <p class="card-label">Book card</p>
+
+      <div class="field">
+        <label for="f-titolo">Title</label>
+        <input id="f-titolo" type="text" placeholder="E.g. The AI Advantage" required>
+      </div>
+
+      <div class="field">
+        <label for="f-sottotitolo">Subtitle <span style="text-transform:none;font-family:var(--font-body);color:#8a7f65;">(optional)</span></label>
+        <input id="f-sottotitolo" type="text" placeholder="E.g. A Practical Guide to Using AI Every Day">
+      </div>
+
+      <div class="field">
+        <label for="f-descrizione">Description</label>
+        <textarea id="f-descrizione" placeholder="The book's description or blurb, the one you'd use on the Amazon listing" required></textarea>
+        <span class="hint">The more specific it is, the more relevant the keywords will be.</span>
+      </div>
+
+      <div class="field" id="apikey-field">
+        <label for="f-apikey">Anthropic API key</label>
+        <div style="display:flex;gap:8px;">
+          <input id="f-apikey" type="password" placeholder="sk-ant-..." style="flex:1;">
+          <button type="button" id="test-key-btn" style="white-space:nowrap;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:1px;padding:0 12px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;cursor:pointer;">Test key</button>
+        </div>
+        <span class="hint">Not needed inside Claude. Outside Claude, paste a key from console.anthropic.com here — it stays on this page only, it isn't saved anywhere.</span>
+        <p id="test-key-result" style="font-family:var(--font-mono);font-size:11px;margin-top:8px;display:none;"></p>
+      </div>
+
+      <button type="button" class="compose-btn" id="submit-btn">Generate the 150 keywords</button>
+      <p class="error-msg" id="form-error"></p>
+    </div>
+
+    <!-- Results -->
+    <div>
+      <div class="results-head">
+        <span class="results-title" id="results-title">Keywords generated — 0 of 150</span>
+        <div class="toolbar">
+          <button type="button" id="copy-all-btn" disabled>Copy all</button>
+          <button type="button" id="csv-btn" disabled>Download .csv</button>
+        </div>
+      </div>
+
+      <div id="results-body">
+        <p class="empty-state">Keywords will appear here once you fill in the book card on the left.</p>
+      </div>
+
+      <p class="footnote">These entries are AI-generated and should always be reviewed before launching a campaign: check relevance, remove duplicates, and verify Amazon Ads keyword policies before publishing.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { nome: "Core keywords",
+    istruzione: "general, short, direct terms (1-3 words) describing the book's central topic: the ones a reader would type first when searching for this kind of book on Amazon." },
+  { nome: "Long-tail",
+    istruzione: "longer, more specific phrases, 3 to 6 words, combining several aspects of the book together: less competitive but more targeted at readers who already know what they're looking for." },
+  { nome: "Purchase intent",
+    istruzione: "phrases signaling the intent to buy or gift a book, like 'book about...', 'guide to...', 'manual for...', 'gift idea for someone who loves...'." },
+  { nome: "Themes and genre",
+    istruzione: "keywords related to the literary genre, tone, narrative style, and sub-themes covered in the book." },
+  { nome: "Comparative searches",
+    istruzione: "phrases a reader would use to find similar books or alternatives in the same genre, using ONLY generic style and topic descriptions. Never use real author names, real book titles, or registered trademarks." },
+  { nome: "Reader questions",
+    istruzione: "natural-language questions or informational searches a potential reader might type, related to the book's topics." }
+];
+
+const form = document.getElementById('book-form');
+const submitBtn = document.getElementById('submit-btn');
+const formError = document.getElementById('form-error');
+const resultsBody = document.getElementById('results-body');
+const resultsTitle = document.getElementById('results-title');
+const copyAllBtn = document.getElementById('copy-all-btn');
+const csvBtn = document.getElementById('csv-btn');
+
+let allEntries = {}; // categoryIndex -> array of strings
+
+function romanize(n){
+  const map = ["I","II","III","IV","V","VI","VII","VIII"];
+  return map[n] || String(n+1);
+}
+
+function buildSystemPrompt(cat){
+  return "You are an expert in book marketing and Amazon Ads for the US, UK, Australian, and Canadian marketplaces. " +
+    "Generate keywords IN ENGLISH for a sponsored Amazon Ads campaign for a book, for the category \"" + cat.nome + "\": " + cat.istruzione + " " +
+    "Use natural English as searched by readers on Amazon.com, Amazon.co.uk, Amazon.com.au, and Amazon.ca — avoid terms that are region-specific slang understood in only one of these countries. " +
+    "Return ONLY a valid JSON object, with no introductory text, no explanations, no markdown code blocks, using exactly this structure: " +
+    '{"voci": ["...", "...", ...]}. ' +
+    "Mandatory rules: the \"voci\" array MUST contain EXACTLY 25 entries, never fewer — this is a hard requirement, not a target; " +
+    "if you struggle to find 25 naturally distinct phrases, vary word order, add qualifying adjectives, or combine sub-themes to reach exactly 25 rather than returning fewer; " +
+    "all entries in English; no duplicates; no empty or unnatural entries; " +
+    "no brand names, real book titles, real author names, or registered trademarks; " +
+    "no numbering or trailing punctuation inside the entries.";
+}
+
+function buildUserPrompt(titolo, sottotitolo, descrizione){
+  let msg = "Title: " + titolo + "\n";
+  if (sottotitolo) msg += "Subtitle: " + sottotitolo + "\n";
+  msg += "Description: " + descrizione;
+  return msg;
+}
+
+let apiKey = "";
+
+const testKeyBtn = document.getElementById('test-key-btn');
+const testKeyResult = document.getElementById('test-key-result');
+
+testKeyBtn.addEventListener('click', async () => {
+  const key = document.getElementById('f-apikey').value.trim();
+  testKeyResult.style.display = 'block';
+  testKeyResult.style.color = 'var(--brass-dim)';
+  testKeyResult.textContent = 'Testing…';
+  testKeyBtn.disabled = true;
+
+  const headers = { "Content-Type": "application/json" };
+  if (key){
+    headers["x-api-key"] = key;
+    headers["anthropic-version"] = "2023-06-01";
+    headers["anthropic-dangerous-direct-browser-access"] = "true";
+  }
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 10,
+        messages: [{ role: "user", content: "Reply with just the word OK." }]
+      })
+    });
+    if (response.ok){
+      testKeyResult.style.color = 'var(--verdigris)';
+      testKeyResult.textContent = key ? '✓ Key works — the API responded correctly.' : '✓ Connection works (running inside Claude).';
+    } else {
+      const body = await response.text().catch(() => "");
+      testKeyResult.style.color = 'var(--red-tab)';
+      testKeyResult.textContent = '✗ Failed (' + response.status + '). ' + (body ? body.slice(0, 200) : '');
+    }
+  }catch(err){
+    testKeyResult.style.color = 'var(--red-tab)';
+    testKeyResult.textContent = '✗ Network error: ' + (err && err.message ? err.message : err);
+  }finally{
+    testKeyBtn.disabled = false;
+  }
+});
+
+function extractJsonObject(text){
+  const match = text.match(/\{[\s\S]*\}/);
+  return match ? match[0] : text;
+}
+
+async function fetchCategoryOnce(cat, userPrompt){
+  const headers = { "Content-Type": "application/json" };
+  if (apiKey){
+    headers["x-api-key"] = apiKey;
+    headers["anthropic-version"] = "2023-06-01";
+    headers["anthropic-dangerous-direct-browser-access"] = "true";
+  }
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: headers,
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1536,
+      system: buildSystemPrompt(cat),
+      messages: [{ role: "user", content: userPrompt }]
+    })
+  });
+  if (!response.ok){
+    const errBody = await response.text().catch(() => "");
+    throw new Error("request failed (" + response.status + ") " + errBody);
+  }
+  const data = await response.json();
+  const text = (data.content || []).map(b => b.text || "").join("");
+  const clean = extractJsonObject(text.replace(/```json|```/g, "").trim());
+  let parsed;
+  try{
+    parsed = JSON.parse(clean);
+  }catch(e){
+    throw new Error("could not parse response");
+  }
+  if (!parsed.voci || !Array.isArray(parsed.voci)) throw new Error("unexpected format");
+  const seen = new Set();
+  const cleaned = [];
+  parsed.voci.forEach(v => {
+    const s = String(v || "").trim();
+    const key = s.toLowerCase();
+    if (s && !seen.has(key)){
+      seen.add(key);
+      cleaned.push(s);
+    }
+  });
+  return cleaned;
+}
+
+async function fetchCategory(cat, userPrompt){
+  const EXPECTED = 25;
+  const seen = new Set();
+  const combined = [];
+  let lastError = null;
+  for (let attempt = 0; attempt < 4 && combined.length < EXPECTED; attempt++){
+    try{
+      const voci = await fetchCategoryOnce(cat, userPrompt);
+      voci.forEach(v => {
+        const key = v.toLowerCase();
+        if (!seen.has(key)){
+          seen.add(key);
+          combined.push(v);
+        }
+      });
+    }catch(err){
+      lastError = err;
+    }
+  }
+  if (combined.length === 0){
+    throw lastError || new Error("empty result");
+  }
+  return combined.length > EXPECTED ? combined.slice(0, EXPECTED) : combined;
+}
+
+function updateHeaderCount(){
+  let total = 0;
+  Object.values(allEntries).forEach(arr => total += (arr ? arr.length : 0));
+  resultsTitle.textContent = "Keywords generated — " + total + " of 150";
+  const anyEntries = total > 0;
+  copyAllBtn.disabled = !anyEntries;
+  csvBtn.disabled = !anyEntries;
+}
+
+function copyText(str){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(str);
+  }
+}
+
+function renderChapterLoading(i, cat){
+  const el = document.createElement('div');
+  el.className = 'chapter';
+  el.id = 'chapter-' + i;
+  el.innerHTML =
+    '<div class="chapter-head">' +
+      '<span class="chapter-num">' + romanize(i) + '</span>' +
+      '<span class="chapter-name">' + cat.nome + '</span>' +
+    '</div>' +
+    '<p class="chapter-loading" id="chapter-status-' + i + '"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;generating</p>';
+  return el;
+}
+
+function renderChapterEntries(i, cat, voci, userPrompt){
+  const el = document.getElementById('chapter-' + i);
+  allEntries[i] = voci;
+  const sorted = voci.slice().sort((a,b) => a.localeCompare(b, 'en'));
+  const short = voci.length < 25;
+  el.innerHTML =
+    '<div class="chapter-head">' +
+      '<span class="chapter-num">' + romanize(i) + '</span>' +
+      '<span class="chapter-name">' + cat.nome + '</span>' +
+      '<span class="chapter-count">' + voci.length + ' entries' + (short ? ' — incomplete' : '') + '</span>' +
+    '</div>' +
+    (short ? '<p class="chapter-error">This group came back short. <button type="button" id="retry-short-' + i + '">Retry</button></p>' : '') +
+    '<div class="voci" id="voci-' + i + '"></div>';
+  const container = el.querySelector('#voci-' + i);
+  sorted.forEach(v => {
+    const span = document.createElement('span');
+    span.className = 'voce';
+    span.textContent = v;
+    span.title = "Click to copy";
+    span.addEventListener('click', () => {
+      copyText(v);
+      span.classList.add('copied');
+      setTimeout(() => span.classList.remove('copied'), 900);
+    });
+    container.appendChild(span);
+  });
+  if (short){
+    document.getElementById('retry-short-' + i).addEventListener('click', () => {
+      el.replaceWith(renderChapterLoading(i, cat));
+      runCategory(i, cat, userPrompt);
+    });
+  }
+  updateHeaderCount();
+}
+
+function renderChapterError(i, cat, userPrompt, message){
+  const el = document.getElementById('chapter-' + i);
+  const hint = message && message.indexOf('401') !== -1
+    ? "Check the API key on the book card."
+    : "";
+  el.innerHTML =
+    '<div class="chapter-head">' +
+      '<span class="chapter-num">' + romanize(i) + '</span>' +
+      '<span class="chapter-name">' + cat.nome + '</span>' +
+    '</div>' +
+    '<p class="chapter-error">Couldn\'t generate this group. ' + hint +
+    '<button type="button">Retry</button></p>';
+  el.querySelector('button').addEventListener('click', () => {
+    el.replaceWith(renderChapterLoading(i, cat));
+    runCategory(i, cat, userPrompt);
+  });
+}
+
+async function runCategory(i, cat, userPrompt){
+  try{
+    const voci = await fetchCategory(cat, userPrompt);
+    renderChapterEntries(i, cat, voci, userPrompt);
+  }catch(err){
+    renderChapterError(i, cat, userPrompt, String(err && err.message || err));
+  }
+}
+
+submitBtn.addEventListener('click', () => {
+  const titolo = document.getElementById('f-titolo').value.trim();
+  const sottotitolo = document.getElementById('f-sottotitolo').value.trim();
+  const descrizione = document.getElementById('f-descrizione').value.trim();
+  apiKey = document.getElementById('f-apikey').value.trim();
+
+  formError.style.display = 'none';
+  if (!titolo || !descrizione){
+    formError.textContent = "Title and description are required to generate the keywords.";
+    formError.style.display = 'block';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Generating…";
+  allEntries = {};
+  updateHeaderCount();
+
+  const userPrompt = buildUserPrompt(titolo, sottotitolo, descrizione);
+  resultsBody.innerHTML = '';
+  CATEGORIES.forEach((cat, i) => {
+    resultsBody.appendChild(renderChapterLoading(i, cat));
+  });
+
+  (async () => {
+    for (let i = 0; i < CATEGORIES.length; i++){
+      await runCategory(i, CATEGORIES[i], userPrompt);
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Generate again";
+  })();
+});
+
+copyAllBtn.addEventListener('click', () => {
+  const lines = [];
+  CATEGORIES.forEach((cat, i) => {
+    (allEntries[i] || []).forEach(v => lines.push(v));
+  });
+  copyText(lines.join('\n'));
+  copyAllBtn.textContent = "Copied";
+  setTimeout(() => copyAllBtn.textContent = "Copy all", 1200);
+});
+
+csvBtn.addEventListener('click', () => {
+  const rows = [["category","keyword"]];
+  CATEGORIES.forEach((cat, i) => {
+    (allEntries[i] || []).forEach(v => rows.push([cat.nome, v]));
+  });
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'keyword-amazon-ads.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
