@@ -350,6 +350,11 @@
         </div>
       </div>
 
+      <div id="manual-copy-box" style="display:none; margin-bottom:16px; border:1px solid var(--brass-dim); padding:12px;">
+        <p style="font-family:var(--font-mono); font-size:11px; color:var(--brass); text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px;">Clipboard blocked — text is pre-selected below, press Ctrl+C (or Cmd+C on Mac) to copy it</p>
+        <textarea id="manual-copy-area" readonly style="width:100%; min-height:120px; background:#0e1116; color:var(--paper); border:1px solid #333c44; font-family:var(--font-mono); font-size:12px; padding:8px;"></textarea>
+      </div>
+
       <div id="results-body">
         <p class="empty-state">Keywords will appear here once you fill in the book card on the left.</p>
       </div>
@@ -363,17 +368,17 @@
 <script>
 const CATEGORIES = [
   { nome: "Core keywords",
-    istruzione: "general, short, direct terms (1-3 words) describing the book's central topic: the ones a reader would type first when searching for this kind of book on Amazon." },
+    istruzione: "terms of 1-2 words describing the book's central topic: the ones a reader would type first when searching for this kind of book on Amazon." },
   { nome: "Long-tail",
-    istruzione: "longer, more specific phrases, 3 to 6 words, combining several aspects of the book together: less competitive but more targeted at readers who already know what they're looking for." },
+    istruzione: "longer, more specific phrases of 3 to 4 words MAXIMUM, combining two aspects of the book together." },
   { nome: "Purchase intent",
-    istruzione: "phrases signaling the intent to buy or gift a book, like 'book about...', 'guide to...', 'manual for...', 'gift idea for someone who loves...'." },
+    istruzione: "phrases of 2 to 4 words signaling the intent to buy or gift a book, like 'book about X', 'guide to X', 'X for beginners', 'gift for X lovers'." },
   { nome: "Themes and genre",
-    istruzione: "keywords related to the literary genre, tone, narrative style, and sub-themes covered in the book." },
+    istruzione: "terms of 1 to 3 words related to the literary genre, tone, and sub-themes covered in the book." },
   { nome: "Comparative searches",
-    istruzione: "phrases a reader would use to find similar books or alternatives in the same genre, using ONLY generic style and topic descriptions. Never use real author names, real book titles, or registered trademarks." },
+    istruzione: "phrases of 2 to 4 words a reader would use to find similar books or alternatives in the same genre." },
   { nome: "Reader questions",
-    istruzione: "natural-language questions or informational searches a potential reader might type, related to the book's topics." }
+    istruzione: "informational searches of 3 to 5 words, phrased the way people type into a search bar, related to the book's topics." }
 ];
 
 const form = document.getElementById('book-form');
@@ -392,15 +397,16 @@ function romanize(n){
 }
 
 function buildSystemPrompt(cat){
-  return "You are an expert in book marketing and Amazon Ads for the US, UK, Australian, and Canadian marketplaces. " +
-    "Generate keywords IN ENGLISH for a sponsored Amazon Ads campaign for a book, for the category \"" + cat.nome + "\": " + cat.istruzione + " " +
-    "Use natural English as searched by readers on Amazon.com, Amazon.co.uk, Amazon.com.au, and Amazon.ca — avoid terms that are region-specific slang understood in only one of these countries. " +
+  return "You are one of the world's top Amazon Ads strategists specializing in Kindle Direct Publishing, with 15+ years running profitable sponsored-keyword campaigns across fiction and nonfiction in the US, UK, Australian, and Canadian marketplaces. " +
+    "Generate keywords IN ENGLISH for a sponsored Amazon Ads campaign, for the category \"" + cat.nome + "\": " + cat.istruzione + " " +
+    "Use natural English as searched by readers on Amazon.com, Amazon.co.uk, Amazon.com.au, and Amazon.ca. " +
+    "Strictly respect the word-count range given above for this category — going over it is a failure, not a stylistic choice. " +
     "Return ONLY a valid JSON object, with no introductory text, no explanations, no markdown code blocks, using exactly this structure: " +
     '{"voci": ["...", "...", ...]}. ' +
     "Mandatory rules: the \"voci\" array MUST contain EXACTLY 25 entries, never fewer — this is a hard requirement, not a target; " +
     "if you struggle to find 25 naturally distinct phrases, vary word order, add qualifying adjectives, or combine sub-themes to reach exactly 25 rather than returning fewer; " +
-    "all entries in English; no duplicates; no empty or unnatural entries; " +
-    "no brand names, real book titles, real author names, or registered trademarks; " +
+    "all entries in English; no empty entries; " +
+    "NO DUPLICATES — ABSOLUTE RULE: no two entries may be identical, not within this category and not across the other categories of the same campaign (see the exclusion list below if provided). Duplicate keywords across categories get rejected by Amazon Ads as 'duplicate words in your list' when the full set is submitted together, so treat every keyword in the exclusion list as permanently unavailable. " +
     "no numbering or trailing punctuation inside the entries.";
 }
 
@@ -412,6 +418,7 @@ function buildUserPrompt(titolo, sottotitolo, descrizione){
 }
 
 let apiKey = "";
+let globalUsed = new Set();
 
 const testKeyBtn = document.getElementById('test-key-btn');
 const testKeyResult = document.getElementById('test-key-result');
@@ -468,6 +475,9 @@ async function fetchCategoryOnce(cat, userPrompt){
     headers["anthropic-version"] = "2023-06-01";
     headers["anthropic-dangerous-direct-browser-access"] = "true";
   }
+  const exclusionNote = globalUsed.size > 0
+    ? ("\n\nThese exact keywords have ALREADY been selected for other categories in this same campaign — do not repeat any of them, choose different phrasing: " + Array.from(globalUsed).join(", "))
+    : "";
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: headers,
@@ -475,7 +485,7 @@ async function fetchCategoryOnce(cat, userPrompt){
       model: "claude-sonnet-4-6",
       max_tokens: 1536,
       system: buildSystemPrompt(cat),
-      messages: [{ role: "user", content: userPrompt }]
+      messages: [{ role: "user", content: userPrompt + exclusionNote }]
     })
   });
   if (!response.ok){
@@ -497,7 +507,7 @@ async function fetchCategoryOnce(cat, userPrompt){
   parsed.voci.forEach(v => {
     const s = String(v || "").trim();
     const key = s.toLowerCase();
-    if (s && !seen.has(key)){
+    if (s && !seen.has(key) && !globalUsed.has(key)){
       seen.add(key);
       cleaned.push(s);
     }
@@ -539,10 +549,42 @@ function updateHeaderCount(){
   csvBtn.disabled = !anyEntries;
 }
 
-function copyText(str){
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(str);
-  }
+async function copyText(str){
+  // 1) Modern clipboard API
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  }catch(e){ /* fall through to legacy method */ }
+
+  // 2) Legacy execCommand fallback (works in more sandboxed contexts)
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.readOnly = true;
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, str.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) return true;
+  }catch(e){ /* fall through to manual fallback */ }
+
+  return false;
+}
+
+function showManualCopyFallback(str){
+  const box = document.getElementById('manual-copy-box');
+  const area = document.getElementById('manual-copy-area');
+  area.value = str;
+  box.style.display = 'block';
+  area.focus();
+  area.select();
 }
 
 function renderChapterLoading(i, cat){
@@ -577,10 +619,14 @@ function renderChapterEntries(i, cat, voci, userPrompt){
     span.className = 'voce';
     span.textContent = v;
     span.title = "Click to copy";
-    span.addEventListener('click', () => {
-      copyText(v);
-      span.classList.add('copied');
-      setTimeout(() => span.classList.remove('copied'), 900);
+    span.addEventListener('click', async () => {
+      const ok = await copyText(v);
+      if (ok){
+        span.classList.add('copied');
+        setTimeout(() => span.classList.remove('copied'), 900);
+      } else {
+        showManualCopyFallback(v);
+      }
     });
     container.appendChild(span);
   });
@@ -614,6 +660,7 @@ function renderChapterError(i, cat, userPrompt, message){
 async function runCategory(i, cat, userPrompt){
   try{
     const voci = await fetchCategory(cat, userPrompt);
+    voci.forEach(v => globalUsed.add(v.toLowerCase()));
     renderChapterEntries(i, cat, voci, userPrompt);
   }catch(err){
     renderChapterError(i, cat, userPrompt, String(err && err.message || err));
@@ -636,6 +683,7 @@ submitBtn.addEventListener('click', () => {
   submitBtn.disabled = true;
   submitBtn.textContent = "Generating…";
   allEntries = {};
+  globalUsed = new Set();
   updateHeaderCount();
 
   const userPrompt = buildUserPrompt(titolo, sottotitolo, descrizione);
@@ -653,21 +701,39 @@ submitBtn.addEventListener('click', () => {
   })();
 });
 
-copyAllBtn.addEventListener('click', () => {
-  const lines = [];
+function collectAllUnique(){
+  const seen = new Set();
+  const items = [];
   CATEGORIES.forEach((cat, i) => {
-    (allEntries[i] || []).forEach(v => lines.push(v));
+    (allEntries[i] || []).forEach(v => {
+      const key = v.toLowerCase();
+      if (!seen.has(key)){
+        seen.add(key);
+        items.push({ category: cat.nome, keyword: v });
+      }
+    });
   });
-  copyText(lines.join('\n'));
-  copyAllBtn.textContent = "Copied";
-  setTimeout(() => copyAllBtn.textContent = "Copy all", 1200);
+  return items;
+}
+
+copyAllBtn.addEventListener('click', async () => {
+  const lines = collectAllUnique().map(item => item.keyword);
+  const text = lines.join('\n');
+  copyAllBtn.disabled = true;
+  const ok = await copyText(text);
+  copyAllBtn.disabled = false;
+  if (ok){
+    copyAllBtn.textContent = "Copied";
+    setTimeout(() => copyAllBtn.textContent = "Copy all", 1200);
+  } else {
+    copyAllBtn.textContent = "Copy all";
+    showManualCopyFallback(text);
+  }
 });
 
 csvBtn.addEventListener('click', () => {
   const rows = [["category","keyword"]];
-  CATEGORIES.forEach((cat, i) => {
-    (allEntries[i] || []).forEach(v => rows.push([cat.nome, v]));
-  });
+  collectAllUnique().forEach(item => rows.push([item.category, item.keyword]));
   const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
