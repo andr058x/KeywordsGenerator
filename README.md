@@ -41,7 +41,7 @@ The current version of the application implements the following functionality:
 
 - Automatic prompt construction from user input
 - Keyword generation using the Anthropic Claude API
-- Claude Sonnet 5 Large Language Model
+- Claude Sonnet 4.6 Large Language Model
 - Six sequential API requests
 - Automatic prompt adaptation for each semantic category
 - Dynamic exclusion list passed to each subsequent request
