@@ -120,14 +120,13 @@ The software was developed in Visual Studio Code and tested in Chromium-based de
 
 ```
 KeywordsGenerator/
-├── KeywordsGenerator.html                  # The complete application (interface, styling and logic)
-├── KeywordsGenerator_fully_commented.html  # Same code as above, with explanatory comments in English
+├── KeywordsGenerator.html                  # The complete application (interface, styling and logic), fully commented in English
 └── README.md                               # This documentation
 ```
 
-### Second file: fully commented version
+### Fully commented code
 
-`KeywordsGenerator_fully_commented.html` contains **exactly the same code** as `KeywordsGenerator.html`: same interface, same prompts, same model, same six categories and the same 25 keywords per category. The only difference is that every part of the code, from the styling to each function, is explained by comments written in English, so that a reader without programming experience can follow what each portion does. Removing the comments from this file gives back `KeywordsGenerator.html`, and both files produce the same behaviour.
+`KeywordsGenerator.html` is a single file in which every part of the code, from the styling to each function, is explained by comments written in English, so that a reader without programming experience can follow what each portion does. The comments do not change how the application behaves.
 
 ---
 
